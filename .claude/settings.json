@@ -28,7 +28,8 @@
       "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; docker exec selenoid ls -la /var/run/docker.sock 2>&1; docker exec selenoid docker version 2>&1 | Select-Object -First 10)",
       "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; docker exec selenoid wget -qO- --unix-socket /var/run/docker.sock \"http://localhost/version\" 2>&1)",
       "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; Invoke-RestMethod \"http://localhost:2375/version\" 2>&1 | Select-Object -First 3)",
-      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; cd \"e:\\\\QA\\\\parabank_test\\\\selenoid\"; docker compose stop selenoid 2>&1)"
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; cd \"e:\\\\QA\\\\parabank_test\\\\selenoid\"; docker compose stop selenoid 2>&1)",
+      "*"
     ]
   }
 }
