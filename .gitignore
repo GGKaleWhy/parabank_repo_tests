@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pytest / Allure
+.pytest_cache/
+allure-results/
+allure-report/
+
+# Logs
+logs/
+*.log
+
+# Selenoid — binaries and runtime data (не коммитим exe и видео)
+selenoid/selenoid.exe
+selenoid/video/
+selenoid/logs/
+
+# Env / secrets
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db

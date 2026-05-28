@@ -1,0 +1,12 @@
+{
+  "chrome": {
+    "default": "148.0",
+    "versions": {
+      "148.0": {
+        "image": ["C:\\Users\\Guts\\.cache\\selenium\\chromedriver\\win64\\148.0.7778.178\\chromedriver.exe"],
+        "port": "9515",
+        "path": "/"
+      }
+    }
+  }
+}

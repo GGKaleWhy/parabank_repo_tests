@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"e:\\\\QA\\\\parabank_test\")",
+      "Bash(pip show *)",
+      "Bash(pip install *)",
+      "PowerShell(python -c \"import ensurepip; ensurepip.bootstrap\\(\\)\" 2>&1)",
+      "PowerShell(python -m ensurepip --upgrade 2>&1)",
+      "PowerShell(python -c \"import requests; r = requests.get\\('https://parabank.parasoft.com/parabank/services/bank/customers/12212', auth=\\('john','wrongpass'\\)\\); print\\(r.status_code, r.text[:100]\\)\")",
+      "PowerShell(docker --version 2>&1)",
+      "PowerShell(docker info 2>&1)",
+      "PowerShell(winget --version 2>&1)",
+      "PowerShell(wsl --status 2>&1)",
+      "PowerShell(wsl --install --no-distribution 2>&1)",
+      "PowerShell(winget install Docker.DockerDesktop --accept-package-agreements --accept-source-agreements 2>&1)",
+      "PowerShell($dockerPath = \"C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; if \\(Test-Path $dockerPath\\) { $env:PATH += \";$dockerPath\"; docker --version } else { Get-ChildItem \"C:\\\\Program Files\\\\Docker\" -Recurse -Filter \"docker.exe\" 2>&1 | Select-Object -First 3 FullName })",
+      "PowerShell(Start-Process \"C:\\\\Program Files\\\\Docker\\\\Docker\\\\Docker Desktop.exe\")",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; $timeout = 60; $elapsed = 0; do { Start-Sleep -Seconds 5; $elapsed += 5; $result = docker info 2>&1; Write-Host \"[$elapsed`s] Проверяю Docker...\"; if \\($result -notmatch \"error|Cannot\"\\) { Write-Host \"Docker готов!\"; break } } while \\($elapsed -lt $timeout\\); if \\($elapsed -ge $timeout\\) { Write-Host \"Таймаут — Docker не запустился за $timeout секунд\" })",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; cd \"e:\\\\QA\\\\parabank_test\\\\selenoid\"; docker compose up -d 2>&1)",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; docker pull selenoid/vnc_chrome:latest 2>&1)",
+      "PowerShell($response = Invoke-RestMethod \"https://hub.docker.com/v2/repositories/selenoid/vnc_chrome/tags?page_size=10&ordering=-last_updated\" -ErrorAction Stop; $response.results | Select-Object name, last_updated | Format-Table -AutoSize)",
+      "PowerShell($response = Invoke-RestMethod \"https://hub.docker.com/v2/repositories/selenoid/vnc_chrome/tags?page_size=10&ordering=last_updated\" -ErrorAction Stop; $response.results | Select-Object name, last_updated | Format-Table -AutoSize)",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; docker pull selenoid/vnc_chrome:128.0 2>&1)",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; cd \"e:\\\\QA\\\\parabank_test\\\\selenoid\"; docker compose restart selenoid 2>&1; Start-Sleep -Seconds 3; docker compose ps 2>&1)",
+      "PowerShell(Invoke-RestMethod \"http://localhost:4444/status\")",
+      "PowerShell(cd \"e:\\\\QA\\\\parabank_test\"; $env:TEST_ENV = \"selenoid\"; python -m pytest tests/ui/ -m ui -v --no-header --tb=short 2>&1)",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; docker logs selenoid --tail 30 2>&1)",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; docker exec selenoid ls -la /var/run/docker.sock 2>&1; docker exec selenoid docker version 2>&1 | Select-Object -First 10)",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; docker exec selenoid wget -qO- --unix-socket /var/run/docker.sock \"http://localhost/version\" 2>&1)",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; Invoke-RestMethod \"http://localhost:2375/version\" 2>&1 | Select-Object -First 3)",
+      "PowerShell($env:PATH += \";C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\"; cd \"e:\\\\QA\\\\parabank_test\\\\selenoid\"; docker compose stop selenoid 2>&1)"
+    ]
+  }
+}
