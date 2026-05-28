@@ -1,0 +1,63 @@
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.address`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.address` has been localized to `en_US`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.automotive`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.automotive` has been localized to `en_US`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.bank`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Specified locale `en_US` is not available for provider `faker.providers.bank`. Locale reset to `en_GB` for this provider.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.barcode`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.barcode` has been localized to `en_US`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.color`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.color` has been localized to `en_US`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.company`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.company` has been localized to `en_US`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.credit_card`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.credit_card` has been localized to `en_US`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.currency`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.currency` has been localized to `en_US`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.date_time`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.date_time` has been localized to `en_US`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.emoji` does not feature localization. Specified locale `en_US` is not utilized for this provider.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.file` does not feature localization. Specified locale `en_US` is not utilized for this provider.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.geo`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Provider `faker.providers.geo` has been localized to `en_US`.
+2026-05-28 22:16:18 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.internet`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.internet` has been localized to `en_US`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.isbn`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.isbn` has been localized to `en_US`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.job`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.job` has been localized to `en_US`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.lorem`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.lorem` has been localized to `en_US`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.misc`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.misc` has been localized to `en_US`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.passport`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.passport` has been localized to `en_US`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.person`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.person` has been localized to `en_US`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.phone_number`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.phone_number` has been localized to `en_US`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.profile` does not feature localization. Specified locale `en_US` is not utilized for this provider.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.python` does not feature localization. Specified locale `en_US` is not utilized for this provider.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.sbn` does not feature localization. Specified locale `en_US` is not utilized for this provider.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Looking for locale `en_US` in provider `faker.providers.ssn`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.ssn` has been localized to `en_US`.
+2026-05-28 22:16:19 [DEBUG] faker.factory: Provider `faker.providers.user_agent` does not feature localization. Specified locale `en_US` is not utilized for this provider.
+2026-05-28 22:16:19 [DEBUG] urllib3.connectionpool: Starting new HTTPS connection (1): parabank.parasoft.com:443
+2026-05-28 22:16:19 [DEBUG] urllib3.connectionpool: https://parabank.parasoft.com:443 "GET /parabank/services/bank/customers/12212/accounts HTTP/1.1" 200 None
+2026-05-28 22:16:19 [INFO] src.api.base_client: [GET] https://parabank.parasoft.com/parabank/services/bank/customers/12212/accounts → 200
+2026-05-28 22:16:19 [DEBUG] urllib3.connectionpool: https://parabank.parasoft.com:443 "GET /parabank/services/bank/customers/12212/accounts HTTP/1.1" 200 None
+2026-05-28 22:16:19 [INFO] src.api.base_client: [GET] https://parabank.parasoft.com/parabank/services/bank/customers/12212/accounts → 200
+2026-05-28 22:16:20 [DEBUG] urllib3.connectionpool: https://parabank.parasoft.com:443 "GET /parabank/services/bank/accounts/12345 HTTP/1.1" 200 None
+2026-05-28 22:16:20 [INFO] src.api.base_client: [GET] https://parabank.parasoft.com/parabank/services/bank/accounts/12345 → 200
+2026-05-28 22:16:20 [DEBUG] urllib3.connectionpool: https://parabank.parasoft.com:443 "GET /parabank/services/bank/accounts/12345/transactions HTTP/1.1" 200 None
+2026-05-28 22:16:20 [INFO] src.api.base_client: [GET] https://parabank.parasoft.com/parabank/services/bank/accounts/12345/transactions → 200
+2026-05-28 22:16:20 [DEBUG] urllib3.connectionpool: https://parabank.parasoft.com:443 "POST /parabank/services/bank/transfer?fromAccountId=12345&toAccountId=12456&amount=10.0 HTTP/1.1" 200 None
+2026-05-28 22:16:20 [INFO] src.api.base_client: [POST] https://parabank.parasoft.com/parabank/services/bank/transfer?fromAccountId=12345&toAccountId=12456&amount=10.0 → 200
+2026-05-28 22:16:20 [DEBUG] urllib3.connectionpool: Starting new HTTPS connection (1): parabank.parasoft.com:443
+2026-05-28 22:16:20 [DEBUG] urllib3.connectionpool: https://parabank.parasoft.com:443 "GET /parabank/services/bank/customers/12212 HTTP/1.1" 200 None
+2026-05-28 22:16:20 [INFO] src.api.base_client: [GET] https://parabank.parasoft.com/parabank/services/bank/customers/12212 → 200
+2026-05-28 22:16:21 [DEBUG] urllib3.connectionpool: https://parabank.parasoft.com:443 "GET /parabank/services/bank/customers/12212 HTTP/1.1" 200 None
+2026-05-28 22:16:21 [INFO] src.api.base_client: [GET] https://parabank.parasoft.com/parabank/services/bank/customers/12212 → 200
+2026-05-28 22:16:21 [DEBUG] urllib3.connectionpool: https://parabank.parasoft.com:443 "GET /parabank/services/bank/customers/999999999 HTTP/1.1" 400 34
+2026-05-28 22:16:21 [INFO] src.api.base_client: [GET] https://parabank.parasoft.com/parabank/services/bank/customers/999999999 → 400
+2026-05-28 22:16:21 [WARNING] src.api.base_client: Response body: Could not find customer #999999999

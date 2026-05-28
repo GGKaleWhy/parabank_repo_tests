@@ -62,4 +62,6 @@ class RegisterPage(BasePage):
 
     @property
     def error_message(self) -> str:
-        return self.get_text(self._ERROR_MSG)
+        if self.is_visible(self._ERROR_MSG, timeout=3):
+            return self.get_text(self._ERROR_MSG)
+        return ""

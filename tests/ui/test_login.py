@@ -31,7 +31,7 @@ class TestLogin:
     def test_login_empty_credentials(self, login_page: LoginPage):
         login_page.open()
         login_page.login(username="", password="")
-        assert login_page.is_login_form_visible or login_page.is_visible(login_page._ERROR_MSG)
+        assert login_page.is_login_form_visible or login_page.error_message != ""
 
     @allure.title("Logout after successful login")
     @allure.severity(allure.severity_level.NORMAL)

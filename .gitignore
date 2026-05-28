@@ -10,9 +10,8 @@ __pycache__/
 allure-results/
 allure-report/
 
-# Logs
-logs/
-*.log
+# Allure CLI (скачивается через tools/setup_allure.ps1)
+tools/allure/
 
 # Selenoid — binaries and runtime data (не коммитим exe и видео)
 selenoid/selenoid.exe

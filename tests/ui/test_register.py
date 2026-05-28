@@ -49,4 +49,4 @@ class TestRegister:
             username="john",  # existing user
             password="demo",
         )
-        assert not page.is_registered or page.error_message != ""
+        assert not page.is_registered, "Duplicate username should fail registration"

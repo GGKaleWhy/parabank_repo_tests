@@ -4,7 +4,6 @@
   "browser": "chrome",
   "browser_version": "148.0",
   "headless": false,
-  "implicit_wait": 10,
   "page_load_timeout": 30,
   "selenoid": true,
   "selenoid_url": "http://localhost:4444/wd/hub",

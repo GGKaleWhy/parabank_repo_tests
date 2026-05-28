@@ -3,7 +3,6 @@
   "api_base_url": "https://parabank.parasoft.com/parabank/services/bank",
   "browser": "chrome",
   "headless": false,
-  "implicit_wait": 10,
   "page_load_timeout": 30,
   "selenoid": false
 }

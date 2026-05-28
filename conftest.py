@@ -2,33 +2,66 @@ import pytest
 import allure
 
 from config.settings import config
-from src.utils.driver_factory import create_driver
-from src.utils.allure_utils import attach_screenshot, attach_page_source
 from src.api.clients.parabank_client import ParaBankApiClient
+from src.ui.pages.home_page import HomePage
+from src.ui.pages.login_page import LoginPage
+from src.utils.driver_factory import create_driver
 
-# ── default test credentials ──────────────────────────────────────────────────
-DEFAULT_USER = "john"
-DEFAULT_PASS = "demo"
+_API_USER = "john"
+_API_PASS = "demo"
+_CUSTOMER_ID = 12212
 
 
-# ── WebDriver fixture ─────────────────────────────────────────────────────────
-@pytest.fixture(scope="function")
+# ── UI fixtures ───────────────────────────────────────────────────────────────
+
+@pytest.fixture
 def driver():
     drv = create_driver()
     yield drv
     drv.quit()
 
 
-@pytest.fixture(scope="function", autouse=False)
-def driver_with_screenshot(driver, request):
-    """Like `driver`, but automatically captures screenshot on failure."""
+@pytest.fixture
+def login_page(driver) -> LoginPage:
+    return LoginPage(driver)
+
+
+@pytest.fixture
+def home_page(driver) -> HomePage:
+    return HomePage(driver)
+
+
+@pytest.fixture
+def authenticated_driver(driver):
+    page = LoginPage(driver)
+    page.open()
+    page.login(username=_API_USER, password=_API_PASS)
     yield driver
-    if request.node.rep_call.failed if hasattr(request.node, "rep_call") else False:
-        attach_screenshot(driver, "Failure Screenshot")
-        attach_page_source(driver, "Failure Page Source")
 
 
-# ── hook: attach screenshot on UI test failure ────────────────────────────────
+# ── API fixtures ──────────────────────────────────────────────────────────────
+
+@pytest.fixture(scope="module")
+def client() -> ParaBankApiClient:
+    return ParaBankApiClient(
+        base_url=config["api_base_url"],
+        username=_API_USER,
+        password=_API_PASS,
+    )
+
+
+@pytest.fixture(scope="module")
+def customer_id() -> int:
+    return _CUSTOMER_ID
+
+
+@pytest.fixture(scope="module")
+def accounts(client: ParaBankApiClient, customer_id: int) -> list:
+    return client.get_accounts(customer_id).json()
+
+
+# ── screenshot on failure ─────────────────────────────────────────────────────
+
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield
@@ -36,25 +69,11 @@ def pytest_runtest_makereport(item, call):
     setattr(item, f"rep_{rep.when}", rep)
 
     if rep.when == "call" and rep.failed:
-        driver = item.funcargs.get("driver")
-        if driver:
+        drv = item.funcargs.get("driver")
+        if drv:
             try:
-                attach_screenshot(driver, "Failure Screenshot")
-                attach_page_source(driver, "Failure Page Source")
+                screenshot = drv.get_screenshot_as_png()
+                allure.attach(screenshot, name="Failure Screenshot", attachment_type=allure.attachment_type.PNG)
+                allure.attach(drv.page_source, name="Failure Page Source", attachment_type=allure.attachment_type.HTML)
             except Exception:
                 pass
-
-
-# ── API client fixture ────────────────────────────────────────────────────────
-@pytest.fixture(scope="session")
-def api_client() -> ParaBankApiClient:
-    return ParaBankApiClient(
-        base_url=config["api_base_url"],
-        username=DEFAULT_USER,
-        password=DEFAULT_PASS,
-    )
-
-
-@pytest.fixture(scope="session")
-def base_url() -> str:
-    return config["base_url"]
